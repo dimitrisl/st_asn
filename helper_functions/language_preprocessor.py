@@ -14,6 +14,7 @@ lemmatizer = WordNetLemmatizer()
 stop_words = set(stopwords.words('english'))
 nltk.download('punkt')
 
+
 def preprocess_text(text):
     # Remove URLs
     text = text.lower()  # Lowercasing
