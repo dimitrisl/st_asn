@@ -14,3 +14,5 @@ def evaluate_model(model, X_test, y_test):
 def model_learning_curve(model, X_train, y_train, scoring="f1_macro", cv=3, n_jobs=-1):
     plot_learning_curve(model, X_train, y_train, scoring=scoring, cv=cv, n_jobs=n_jobs)
     plt.show()
+
+
