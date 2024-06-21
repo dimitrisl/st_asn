@@ -1,5 +1,6 @@
 import re
 import nltk
+import html
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
 from collections import Counter
@@ -16,14 +17,22 @@ nltk.download('punkt')
 
 
 def preprocess_text(text):
-    # Remove URLs
-    text = text.lower()  # Lowercasing
-    text = re.sub(r'http\S+|www\S+|https\S+', '', text, flags=re.MULTILINE)  # Remove URLs
-    text = re.sub(r'<.*?>', '', text)  # Remove HTML tags
-    text = re.sub(r'[^\w\s]', '', text)  # Remove punctuation
+    text = html.unescape(text)
+    text = re.sub('quot;', "'", text)
+    text = re.sub(r'<[^>]+>', '', text)
+    text = re.sub(r'http\S+|www\S+|https\S+', '', text, flags=re.MULTILINE)
+    text = text.replace('\\', '')
+    text = text.replace('#39;s', "'")  # remove that character that seems to pop up a lot.
+    text = text.lower()
     tokens = word_tokenize(text)
-    tokens = [lemmatizer.lemmatize(word) for word in tokens if word not in stop_words]
-    return ' '.join(tokens)
+    stop_words = set(stopwords.words('english'))
+    tokens = [word for word in tokens if word not in stop_words]
+    lemmatizer = WordNetLemmatizer()
+    tokens = [lemmatizer.lemmatize(word) for word in tokens]
+    tokens = [re.sub(r'[^a-zA-Z0-9]', '', word) for word in tokens]
+    tokens = [word for word in tokens if word if len(word) > 3]
+    processed_text = ' '.join(tokens)
+    return processed_text
 
 
 def unique_words(document):
@@ -31,5 +40,4 @@ def unique_words(document):
     for sentence in document:
         words = preprocess_text(sentence)
         unique_words.extend(words.split(" "))
-    unique_words = Counter(unique_words)
-    return unique_words
+    return Counter(unique_words)

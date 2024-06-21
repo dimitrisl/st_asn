@@ -43,4 +43,6 @@ def perform_kfold_cv(model, X, y, k=5, parameters=None):
         if best_model is None or f1 > max(scores):
             best_model = current_best_model
 
+    best_model.fit(X, y)
+
     return scores, best_model
