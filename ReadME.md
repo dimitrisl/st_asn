@@ -1,29 +1,26 @@
-# Satori Assignment
+# Satori Data Science Assignment
 
 
 ### How to run the application
 
-#### steps:
+In the root of the repo there is a Dockerfile_cuda, where we have an isolated enviroment that once built it contains all the dependencies to run the project.
 
-- step1
-- step2
-- step3
-- step4
-- step5
+in order to build it we need to have docker installed with nvidia libraries in
+`docker build -f Dockerfile_cuda -t assignment`
 
+and to open the jupyter notebook in order to run it
+
+`docker run --gpus all -p 8888:8888 -v .:/workspace assignment`
+
+### Repo structure
+    
+    Assignment.ipynb
+    Dockerfile_cuda
+    ReadMe.md
+    DS_Assignment/ <-- this is the folder that contains the raw data. It is not uploaded for privacy reasons
+    helper_functions/ <-- this is the folder that contains several functions help during the training and evaluation of the models.
+                    
 #### How to evaluate
 
-Run the models 
-
-### Code structure
-
-    helper_functions/
-                    models/
-                    data/
-    
-the jupyter file is on the same level as the helper functions
-as it loads the code written here to the visualizations presented in the jupyter notebook.
-
-requirements.txt contains the libraries used for this assignment.
-
-
+Open/Rerun the Assignment notebook.
+If reruned this notebook operation might take a while.

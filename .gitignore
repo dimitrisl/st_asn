@@ -1,4 +1,5 @@
 *.idea
 *.pyc
+results/
 .ipynb_checkpoints/
 DS_Assignment/
