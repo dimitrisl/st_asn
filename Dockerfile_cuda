@@ -34,13 +34,12 @@ EXPOSE 8888
 
 RUN pip install torch torchvision transformers scikit-learn 
 
-RUN python3 -m spacy download en_core_web_sm
-
 RUN pip install scikit-plot
 
 COPY req.txt requirements.txt
 
 RUN pip install -r requirements.txt
+RUN python3 -m spacy download en_core_web_sm
 
 
 # Step 7, define working directory

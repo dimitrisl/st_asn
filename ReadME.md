@@ -6,11 +6,14 @@
 In the root of the repo there is a Dockerfile_cuda, where we have an isolated enviroment that once built it contains all the dependencies to run the project.
 
 in order to build it we need to have docker installed with nvidia libraries in
-`docker build -f Dockerfile_cuda -t assignment`
+
+`docker build -f Dockerfile_cuda -t assignment .`
 
 and to open the jupyter notebook in order to run it
 
 `docker run --gpus all -p 8888:8888 -v .:/workspace assignment`
+
+After that you can copy and paste on the browser the url that is produced.
 
 ### Repo structure
     
