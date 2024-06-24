@@ -7,13 +7,13 @@ In the root of the repo there is a Dockerfile_cuda, where we have an isolated en
 
 in order to build it we need to have docker installed with nvidia libraries in
 
-`docker build -f Dockerfile_cuda -t assignment .`
+`docker build -f Dockerfile_cuda -t cuda_assignment .`
 
 (or you could simply get it from docker pull dimitrisl88/cuda_assignment:latest)
 
 and to open the jupyter notebook in order to run it
 
-`docker run --gpus all -p 8888:8888 -v .:/workspace assignment`
+`docker run --gpus all -p 8888:8888 -v .:/workspace cuda_assignment`
 
 After that you can copy and paste on the browser the url that is produced.
 
