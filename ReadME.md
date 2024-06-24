@@ -9,6 +9,8 @@ in order to build it we need to have docker installed with nvidia libraries in
 
 `docker build -f Dockerfile_cuda -t assignment .`
 
+(or you could simply get it from docker pull dimitrisl88/cuda_assignment:latest)
+
 and to open the jupyter notebook in order to run it
 
 `docker run --gpus all -p 8888:8888 -v .:/workspace assignment`
